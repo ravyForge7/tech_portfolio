@@ -1,0 +1,98 @@
+/* =========================
+   Shared style for the site
+   (clean, tested, no syntax errors)
+   ========================= */
+
+/* --- Reset & base --- */
+* { box-sizing: border-box; margin: 0; padding: 0; } /* predictable box model */
+html { scroll-behavior: smooth; }                    /* smooth anchor scrolling */
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif; /* readable UI font */
+  color: #eef6f6;                                     /* soft white text */
+  background: linear-gradient(135deg,#071426 0%,#11334a 50%,#1b5160 100%); /* deep cool gradient */
+  line-height: 1.6;
+}
+
+/* --- NAVBAR --- */
+nav {
+  position: sticky; top: 0; z-index: 999;
+  background: rgba(8,16,20,0.45);               /* translucent bar */
+  backdrop-filter: blur(6px);                   /* glass feel */
+  padding: 14px 6%;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand { font-weight:700; color:#8ff3d1; letter-spacing:0.6px; } /* brand color */
+.nav-links { list-style:none; display:flex; gap:18px; align-items:center; }
+.nav-links a {
+  color: #e6fbf7; text-decoration:none; font-weight:600; padding:8px 10px;
+  border-radius:8px; transition: all .18s ease;
+}
+.nav-links a:hover, .nav-links a.active {
+  background: rgba(143,243,209,0.09); color:#8ff3d1; transform:translateY(-2px);
+}
+
+/* --- HERO --- */
+.hero {
+  height: 90vh;                             /* large visual area */
+  display:flex; align-items:center; justify-content:center;
+  text-align:center; padding: 0 6%;
+  background-image: url(./bck1.jpg); background-position: center;background-repeat: no-repeat;background-size: cover;
+}
+.hero-inner {
+  max-width:1000px; padding:36px; border-radius:18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 40px rgba(3,12,18,0.45);
+}
+.title {
+  font-size: clamp(28px, 4.2vw, 48px);       /* responsive headline */
+  margin-bottom:14px;
+ background: linear-gradient(90deg,#7fffd4,#66d2ff,#b48bff);
+background-clip: text;            /* standard property */
+-webkit-background-clip: text;    /* webkit browsers like Chrome, Safari */
+color: transparent;               /* makes gradient visible on text */
+}
+.lead { font-size:18px; color: #dff9f5; margin-bottom:18px; }
+
+/* CTA button */
+.btn-main {
+  display:inline-block; padding:12px 24px; border-radius:999px;
+  background: linear-gradient(90deg,#66d2ff,#7fffd4); color:#02151a; font-weight:700;
+  border:none; cursor:pointer; transition: transform .18s ease, box-shadow .18s;
+  box-shadow: 0 8px 30px rgba(102,210,255,0.12);
+}
+.btn-main:hover { transform:translateY(-6px); box-shadow: 0 18px 40px rgba(102,210,255,0.2); }
+
+/* --- Sections & containers --- */
+.section { padding: 72px 6%;}
+.section-title { text-align:center; color: #00BFFF; text-shadow: 0 0 8px #00BFFF, 0 0 16px #1E90FF, 0 0 32px #87CEFA;; font-size:28px; margin-bottom:28px; }
+
+/* --- Cards (glass) --- */
+.cards { display:grid; gap:20px; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); }
+.card {
+  background: rgba(255,255,255,0.035); padding:18px; border-radius:14px;
+  backdrop-filter: blur(6px); box-shadow: 0 10px 30px rgba(2,12,14,0.35);
+  transition: transform .25s ease, box-shadow .25s;
+}
+.card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(2,12,14,0.45); }
+
+/* --- Contact form --- */
+.form {
+  max-width:640px; margin:0 auto; display:flex; flex-direction:column; gap:12px;
+}
+.input, textarea {
+  padding:12px; border-radius:8px; border:1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02); color: #eef6f6;
+}
+textarea { min-height:120px; resize:vertical; }
+
+/* --- Footer --- */
+footer { padding:18px 6%; text-align:center; color:#bfeee7; background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.12)); }
+
+/* --- Small screens --- */
+@media (max-width:768px) {
+  .nav-links { gap:10px; }
+  .hero { height:60vh; }
+  .title { font-size:26px; }
+  .section { padding:48px 6%; }
+}
